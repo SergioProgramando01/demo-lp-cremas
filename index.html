@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elisyan | Belleza Atemporal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Elisyan</div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#hero">Inicio</a></li>
+            <li><a href="#catalog">Productos</a></li>
+            <li><a href="#stores">Tiendas</a></li>
+            <li><a href="#contact">Contacto</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="hero">
+        <div class="hero-slider">
+            <!-- Assets rotuladas como hero -->
+            <div class="slide active" style="background-image: url('assets/hero\ -\ \(1\).png');"></div>
+            <div class="slide" style="background-image: url('assets/hero\ -\ \(2\).png');"></div>
+        </div>
+
+        <div class="hero-content">
+            <h1>Redefine tu <br>Belleza Natural</h1>
+            <p>Descubre la esencia de la elegancia con nuestra nueva colección exclusiva.</p>
+            <a href="#catalog" class="btn">Ver Colección</a>
+        </div>
+
+        <!-- Imagen Flotante Organizada -->
+        <div class="hero-floating-img">
+            <img src="assets/mujer-z-index.png" alt="Modelo Elisyan" width="1080" height="1620">
+        </div>
+    </header>
+
+    <!-- Social Proof / Stats -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <h3>+500</h3>
+            <p>Clientes Felices</p>
+        </div>
+        <div class="stat-item">
+            <h3>100%</h3>
+            <p>Orgánico</p>
+        </div>
+        <div class="stat-item">
+            <h3>5</h3>
+            <p>Tiendas Físicas</p>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog" id="catalog">
+        <div class="section-title">
+            <h2>Nuestros Favoritos</h2>
+            <p>Selección curada para ti</p>
+        </div>
+
+        <div class="filters">
+            <button class="filter-btn active" onclick="filterProducts('all')">Todos</button>
+            <button class="filter-btn" onclick="filterProducts('skincare')">Cuidado Facial</button>
+            <button class="filter-btn" onclick="filterProducts('makeup')">Maquillaje</button>
+            <button class="filter-btn" onclick="filterProducts('perfume')">Perfumes</button>
+        </div>
+
+        <div class="product-grid">
+            <!-- Producto 1 -->
+            <div class="product-card" data-category="skincare"
+                onclick="openModal('Sérum Radiance', 'El secreto para una piel luminosa.', '$45.00')">
+                <img src="assets/crema- (1).png" alt="Sérum" class="product-img" loading="lazy">
+                <div class="product-info">
+                    <div class="product-details">
+                        <h4>Sérum Radiance</h4>
+                        <span class="price">$45.00</span>
+                    </div>
+                    <button class="add-btn"
+                        onclick="event.stopPropagation(); addToCart('Sérum Radiance', '$45.00')">+</button>
+                </div>
+            </div>
+            <!-- Producto 2 -->
+            <div class="product-card" data-category="makeup"
+                onclick="openModal('Labial Velvet', 'Color intenso y acabado suave.', '$22.00')">
+                <img src="assets/crema- (2).png" alt="Labial" class="product-img" loading="lazy">
+                <div class="product-info">
+                    <div class="product-details">
+                        <h4>Labial Velvet</h4>
+                        <span class="price">$22.00</span>
+                    </div>
+                    <button class="add-btn"
+                        onclick="event.stopPropagation(); addToCart('Labial Velvet', '$22.00')">+</button>
+                </div>
+            </div>
+            <!-- Producto 3 -->
+            <div class="product-card" data-category="perfume"
+                onclick="openModal('Eau de Elisyan', 'Fragancia floral con notas de madera.', '$85.00')">
+                <img src="assets/crema- (3).png" alt="Perfume" class="product-img" loading="lazy">
+                <div class="product-info">
+                    <div class="product-details">
+                        <h4>Eau de Elisyan</h4>
+                        <span class="price">$85.00</span>
+                    </div>
+                    <button class="add-btn"
+                        onclick="event.stopPropagation(); addToCart('Eau de Elisyan', '$85.00')">+</button>
+                </div>
+            </div>
+            <!-- Producto 4 -->
+            <div class="product-card" data-category="skincare"
+                onclick="openModal('Crema Hidra', 'Hidratación profunda 24h.', '$38.00')">
+                <img src="assets/crema- (4).png" alt="Crema" class="product-img" loading="lazy">
+                <div class="product-info">
+                    <div class="product-details">
+                        <h4>Crema Hidra</h4>
+                        <span class="price">$38.00</span>
+                    </div>
+                    <button class="add-btn"
+                        onclick="event.stopPropagation(); addToCart('Crema Hidra', '$38.00')">+</button>
+                </div>
+            </div>
+            <!-- Producto 5 -->
+            <div class="product-card" data-category="makeup"
+                onclick="openModal('Paleta Nude', 'Tonos tierra para el día a día.', '$55.00')">
+                <img src="assets/crema- (5).png" alt="Paleta" class="product-img" loading="lazy">
+                <div class="product-info">
+                    <div class="product-details">
+                        <h4>Paleta Nude</h4>
+                        <span class="price">$55.00</span>
+                    </div>
+                    <button class="add-btn"
+                        onclick="event.stopPropagation(); addToCart('Paleta Nude', '$55.00')">+</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h2>Lo que dicen de nosotros</h2>
+        <div class="testimonial-slider">
+            <div class="testimonial-card">
+                <p>"Los productos de Elisyan cambiaron mi rutina de piel por completo. ¡La calidad es inigualable!"</p>
+                <br><strong>- María G.</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>Elisyan</h4>
+                <p>Belleza que inspira confianza.</p>
+                <div class="social-icons">
+                    <a href="#">IG</a> <a href="#">FB</a> <a href="#">LI</a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Enlaces</h4>
+                <ul>
+                    <li><a href="#">Tiendas</a></li>
+                    <li><a href="#">Catálogo</a></li>
+                    <li><a href="#">Nosotros</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>contacto@elisyan.com</p>
+                <p>+1 234 567 890</p>
+                <p>Calle Ficticia 123, Ciudad Moda</p>
+            </div>
+        </div>
+        <div class="legal">
+            <p>&copy; 2023 Elisyan. Todos los derechos reservados. | Política de Privacidad</p>
+        </div>
+    </footer>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Nombre Producto</h2>
+            <p id="modalDesc" style="margin: 1rem 0;">Descripción...</p>
+            <h3 id="modalPrice" style="color: var(--primary);">$0.00</h3>
+            <button class="btn" id="modalAddBtn" style="margin-top: 1rem;">Añadir al Carrito</button>
+        </div>
+    </div>
+
+    <!-- WhatsApp FAB -->
+    <a href="#" class="fab" onclick="checkout(event)" title="Enviar pedido por WhatsApp">
+        <span class="material-icons">shopping_cart</span>
+        <span id="cart-badge"
+            style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; border-radius: 50%; width: 22px; height: 22px; display: none; align-items: center; justify-content: center; font-size: 12px; font-weight: bold;">0</span>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
